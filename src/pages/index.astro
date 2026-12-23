@@ -49,9 +49,60 @@ const parcours = [
   },
   {
     periode: 'Prochaine étape',
-    titre: 'Ingénieur IA',
+    titre: 'Ingénieur IA · finance',
     detail:
-      'Modèles prédictifs, automatisation intelligente, intégration de flux IA (LLM, RAG, agents) en conditions réelles.',
+      "Modèles prédictifs et automatisation appliqués à la donnée financière — dans la continuité de l'asset management, là où la fiabilité prime.",
+  },
+];
+
+const autres = [
+  {
+    label: 'OC P10',
+    tag: 'RAG',
+    text: "Évaluation mesurée d'un RAG (RAGAS) : fidélité 0,57 → 0,77 sur 22 questions de test.",
+    href: 'projets/sportsee-rag-assistant/',
+    external: false,
+    link: 'Étude de cas',
+  },
+  {
+    label: 'Kaggle',
+    tag: 'Top 1,29 %',
+    text: '46e/3 575 — prédiction d\u2019achats de véhicules électriques, méta-stack de 50+ modèles OOF.',
+    href: 'projets/kaggle-s6e9/',
+    external: false,
+    link: 'Étude de cas',
+  },
+  {
+    label: 'Kaggle',
+    tag: 'Top ~1 %',
+    text: '36e au classement final S6E8 (Smartphone Addiction) — ROC AUC finale 0,97104.',
+    href: 'https://github.com/Mrsaltyx/kaggle-s6e8-smartphone-addiction',
+    external: true,
+    link: 'Dépôt',
+  },
+  {
+    label: 'OpenClassrooms',
+    tag: 'RecSys',
+    text: 'Système de recommandation agricole — FastAPI, Streamlit, Docker et CI/CD.',
+    href: 'https://github.com/Mrsaltyx/agri-recommendation',
+    external: true,
+    link: 'Dépôt',
+  },
+  {
+    label: 'Kaggle',
+    tag: 'S6E5',
+    text: 'Prédiction d\u2019arrêts au stand F1 — pipeline CatBoost/XGBoost GPU, AUC OOF 0,9503.',
+    href: 'https://github.com/Mrsaltyx/Predicting-F1-Pit-Stops',
+    external: true,
+    link: 'Dépôt',
+  },
+  {
+    label: 'OpenClassrooms',
+    tag: 'Analyse',
+    text: 'Étude de marché à l\u2019export — segmentation de 96 pays par ACP et clustering.',
+    href: 'https://github.com/Mrsaltyx/etude-marche-p4',
+    external: true,
+    link: 'Dépôt',
   },
 ];
 ---
@@ -75,7 +126,7 @@ const parcours = [
           aux agents LLM outillés.
         </p>
         <p class="hero-en">
-          Data Analyst @ Amundi (apprenticeship) · ML, NLP &amp; LLM agents · Open to opportunities
+          Data Analyst @ Amundi (apprenticeship) · Data &amp; IA appliquées à la finance · Open to opportunities
         </p>
         <div class="hero-actions">
           <a href="#projets" class="btn btn-primary">Voir les projets <span aria-hidden="true">↓</span></a>
@@ -139,6 +190,32 @@ const parcours = [
     <p class="section-more reveal">
       <a href={`${base}projets/`} class="text-link">Tous les projets <span aria-hidden="true">→</span></a>
     </p>
+
+    <div class="reveal" style="margin-top: 3rem;">
+      <h3 class="mono" style="font-size: 0.8rem; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1.25rem;">
+        // autres réalisations
+      </h3>
+      <div class="grid-3">
+        {
+          autres.map((a) => (
+            <a
+              href={a.external ? a.href : `${base}${a.href}`}
+              target={a.external ? '_blank' : undefined}
+              rel={a.external ? 'noopener' : undefined}
+              class="card"
+              style="display: flex; flex-direction: column; gap: 0.6rem; padding: 1.1rem 1.25rem;"
+            >
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+                <span class="mono" style="font-size: 0.72rem; color: var(--accent);">{a.label}</span>
+                <span class="tag">{a.tag}</span>
+              </div>
+              <p style="color: var(--muted); font-size: 0.86rem; flex: 1; margin: 0;">{a.text}</p>
+              <span class="text-link" style="font-size: 0.82rem;">{a.link} <span aria-hidden="true">→</span></span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
   </section>
 
   <div class="section-rule" aria-hidden="true"></div>
