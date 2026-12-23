@@ -1,0 +1,195 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const base = import.meta.env.BASE_URL;
+
+const projets = (await getCollection('projets'))
+  .filter((p) => p.data.featured)
+  .sort((a, b) => a.data.order - b.data.order);
+
+// English pitches and metric labels, keyed by project id (collection stays FR).
+const en: Record<string, { pitch: string; metrics: { label: string; value: string }[] }> = {
+  'datamind-ai': {
+    pitch:
+      'AI-powered data analysis assistant: upload a CSV, chat with your data in natural language and get interactive visualizations and statistics — or train real ML models in one click. An LLM agent drives 11 analysis tools, with a full degraded mode (EDA + scikit-learn baselines) that works with no LLM at all.',
+    metrics: [
+      { label: 'Agent analysis tools', value: '12' },
+      { label: 'Startup', value: '1 command' },
+      { label: 'Backend / Frontend', value: 'FastAPI · Vue 3' },
+      { label: 'Quality', value: 'pytest + GitHub Actions CI' },
+    ],
+  },
+  'pret-a-depenser': {
+    pitch:
+      'End-to-end production deployment of a LightGBM credit-scoring model: containerized FastAPI, automated tests, CI/CD pipeline, Evidently data-drift monitoring and optimized ONNX inference. The decision threshold is driven by an explicit business cost — a false negative costs 10× a false positive.',
+    metrics: [
+      { label: 'Holdout AUC', value: '0.790' },
+      { label: 'ONNX inference', value: '~0.6 ms' },
+      { label: 'Automated tests', value: '21' },
+      { label: 'Input features', value: '402' },
+    ],
+  },
+  'topic-modeling-youtube': {
+    pitch:
+      'Platform that uncovers what thousands of YouTube comments are actually about — no pre-defined categories. Parallel scraping (yt-dlp), BERTopic (UMAP + HDBSCAN), readable topic labels via MMR diversity and part-of-speech filtering, and interactive Plotly visualizations served by a FastAPI app.',
+    metrics: [
+      { label: 'Topic discovery', value: 'unsupervised' },
+      { label: 'Embedding', value: 'multilingual (MiniLM)' },
+      { label: 'Readability', value: 'MMR + PoS' },
+      { label: 'Interface', value: 'interactive dashboard' },
+    ],
+  },
+};
+
+const expertise = [
+  {
+    title: 'Data & Analytics',
+    detail: 'SQL, Python (pandas, NumPy), ETL pipelines, data modeling.',
+  },
+  {
+    title: 'Visualization',
+    detail: 'Power BI and Streamlit dashboards, decision-support reporting.',
+  },
+  {
+    title: 'AI & ML',
+    detail: 'scikit-learn, BERT, topic modeling, CNNs, LLM agents and RAG.',
+  },
+  {
+    title: 'Engineering & Deployment',
+    detail: 'FastAPI, Docker, GitHub Actions CI/CD, Streamlit, Git.',
+  },
+];
+---
+
+<Base
+  title="Thomas Thouvenin | Data & AI Engineer — English summary"
+  description="Thomas Thouvenin — Data & AI engineer, currently Data Analyst apprentice at Amundi (Paris). Production-ready ML/NLP projects: LLM agents, credit scoring MLOps, topic modeling. Open to opportunities."
+>
+  <Header />
+
+  <!-- Hero -->
+  <section class="container" style="padding-top: 6rem; padding-bottom: 4rem;">
+    <div class="reveal" style="max-width: 46rem;">
+      <span class="badge"><span class="dot"></span> Open to opportunities</span>
+      <h1 style="font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; margin: 1.25rem 0;">
+        Thomas Thouvenin — <span class="gradient-text">Data & AI Engineer</span>
+      </h1>
+      <p style="color: var(--muted); font-size: 1.08rem; max-width: 38rem; margin-bottom: 0.75rem;">
+        I turn complex data flows into measurable, production-ready applications —
+        from monitored credit scoring to tool-equipped LLM agents.
+        Currently Data Analyst apprentice at <strong style="color: var(--text);">Amundi</strong> (Paris),
+        one of Europe's largest asset managers.
+      </p>
+      <p style="color: var(--muted); font-size: 0.92rem; max-width: 38rem; margin-bottom: 2rem; font-style: italic;">
+        Every project below is measured (metrics, latency, business cost) and runs in one command.
+      </p>
+      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+        <a href="#projects" class="btn btn-primary">View projects</a>
+        <a href="https://github.com/Mrsaltyx" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured projects -->
+  <section id="projects" class="container">
+    <span class="kicker reveal">// featured projects</span>
+    <h2 class="section-title reveal">Projects that run, with numbers</h2>
+    <p class="section-sub reveal">
+      Three flagship projects, each solving a concrete problem and shipped with tests,
+      CI and documentation. Full case studies are available in French.
+    </p>
+    <div class="grid-3">
+      {
+        projets.map((p, i) => {
+          const t = en[p.id];
+          return (
+            <article class="card reveal" style={`transition-delay: ${i * 90}ms; display: flex; flex-direction: column;`}>
+              <div style="display: flex; justify-content: space-between; align-items: start; gap: 1rem; margin-bottom: 0.75rem;">
+                <h3 style="font-size: 1.15rem; font-weight: 700;">
+                  <a href={`${base}projets/${p.id}/`} class="gradient-text">{p.data.title}</a>
+                </h3>
+                <span class="tag">featured</span>
+              </div>
+
+              <p style="color: var(--muted); font-size: 0.92rem; flex: 1;">{t.pitch}</p>
+
+              <div class="metrics">
+                {
+                  t.metrics.slice(0, 4).map((m) => (
+                    <div class="metric">
+                      <div class="value">{m.value}</div>
+                      <div class="label">{m.label}</div>
+                    </div>
+                  ))
+                }
+              </div>
+
+              <div style="display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.1rem;">
+                {p.data.tags.map((tag) => <span class="tag">{tag}</span>)}
+              </div>
+
+              <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+                <a href={`${base}projets/${p.id}/`} class="btn btn-outline" style="font-size: 0.82rem; padding: 0.5rem 1rem;">
+                  Case study (FR) →
+                </a>
+                <a
+                  href={p.data.repo}
+                  target="_blank"
+                  rel="noopener"
+                  class="btn btn-outline"
+                  style="font-size: 0.82rem; padding: 0.5rem 1rem; margin-left: auto;"
+                >
+                  Code
+                </a>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <!-- Stack -->
+  <section id="stack" class="container">
+    <span class="kicker reveal">// stack</span>
+    <h2 class="section-title reveal">Full pipeline, from ETL to production</h2>
+    <p class="section-sub reveal">
+      Models only matter through the value they produce once served — I cover the whole chain.
+    </p>
+    <div class="grid-4">
+      {
+        expertise.map((e, i) => (
+          <div class="card reveal" style={`transition-delay: ${i * 80}ms;`}>
+            <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem;" class="gradient-text">
+              {e.title}
+            </h3>
+            <p style="color: var(--muted); font-size: 0.88rem;">{e.detail}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="container">
+    <div class="card reveal" style="text-align: center; padding: 3.5rem 2rem;">
+      <span class="kicker">// contact</span>
+      <h2 class="section-title" style="font-size: 2.2rem;">Let's work together</h2>
+      <p style="color: var(--muted); max-width: 36rem; margin: 0 auto 2rem;">
+        Open to conversations about data, AI and new opportunities —
+        apprenticeship, freelance or AI engineering roles.
+      </p>
+      <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener" class="btn btn-primary">LinkedIn</a>
+        <a href="https://github.com/Mrsaltyx" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+        <a href="mailto:contact@thomasthouvenin.fr" class="btn btn-outline">Email</a>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</Base>

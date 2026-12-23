@@ -1,0 +1,35 @@
+---
+const base = import.meta.env.BASE_URL;
+const year = new Date().getFullYear();
+---
+
+<footer style="border-top: 1px solid var(--border); padding: 2.5rem 0; margin-top: 3rem;">
+  <div class="container" style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center;">
+    <p style="color: var(--muted); font-size: 0.85rem;">
+      © {year} Thomas Thouvenin — Data Science & Ingénierie IA
+    </p>
+    <div style="display: flex; gap: 1.5rem; font-size: 0.85rem;">
+      <a href="https://github.com/Mrsaltyx" target="_blank" rel="noopener" style="color: var(--muted);">GitHub</a>
+      <a href="https://www.kaggle.com/mrsaltyx" target="_blank" rel="noopener" style="color: var(--muted);">Kaggle</a>
+      <a href={`${base}blog/`} style="color: var(--muted);">Blog</a>
+    </div>
+    <p class="mono" style="color: var(--muted); font-size: 0.75rem;" id="gh-stats">
+      Chargement de l'activité GitHub…
+    </p>
+  </div>
+</footer>
+
+<script is:inline>
+  fetch('https://api.github.com/users/Mrsaltyx')
+    .then((r) => r.json())
+    .then((d) => {
+      const el = document.getElementById('gh-stats');
+      if (el && d.public_repos !== undefined) {
+        el.textContent = `${d.public_repos} dépôts publics · @Mrsaltyx`;
+      }
+    })
+    .catch(() => {
+      const el = document.getElementById('gh-stats');
+      if (el) el.textContent = '@Mrsaltyx';
+    });
+</script>

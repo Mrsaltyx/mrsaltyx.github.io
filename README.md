@@ -1,38 +1,46 @@
 # Thomas Thouvenin — Portfolio
 
-> Consultant Data Science & Ingénierie IA
+> Consultant Data Science & Ingénierie IA — [mrsaltyx.github.io/.github.io](https://mrsaltyx.github.io/.github.io/)
 
-Portfolio en ligne : **[mrsaltyx.github.io/.github.io](https://mrsaltyx.github.io/.github.io/)**
+Site généré avec [Astro](https://astro.build), hébergé gratuitement sur GitHub Pages.
 
-## À propos
+## Contenu
 
-Consultant en Ingénierie IA & Data Science, j'accompagne les entreprises dans l'automatisation de processus, l'intégration de flux IA complexes et le développement de solutions prédictives. Mon parcours, ancré dans la pratique et l'auto-formation, me permet de concevoir des architectures fiables et adaptées.
+- **Accueil** — positionnement, 3 projets phares avec métriques, expertise, parcours, contact.
+- **Projets** — études de cas complètes (problème, solution, architecture, résultats mesurés).
+- **Blog** — notes d'ingénierie (Markdown, content collections avec schémas validés).
 
-Actuellement **Data Analyst en alternance chez Amundi** (Paris), dans le cadre d'une formation Data Analyst OpenClassrooms (Python / SQL / Power BI).
+Les contenus vivent dans `src/content/projets/` et `src/content/blog/` : ajouter un fichier `.md`
+au bon format suffit à publier une page.
 
-## Compétences
+## Développement
 
-| Domaine | Outils & technologies |
-|---|---|
-| Data & Analyse | Python (Pandas, NumPy), SQL, Power BI, ETL |
-| ML & NLP | Scikit-learn, BERT, topic modeling, CNN, agents LLM / RAG |
-| Dev & Déploiement | FastAPI, Docker, Streamlit, Git / GitHub |
-| Environnement | PyCharm, VS Code, Jupyter, C# |
+```bash
+npm install
+npm run dev      # serveur de dev
+npm run build    # génère dist/
+npm run preview  # prévisualise le build
+```
 
-## Projets phares
+## Déploiement
 
-- **[DataMind-AI](https://github.com/Mrsaltyx/datamind-ai)** — Assistant d'analyse automatisé (Streamlit + agent LLM)
-- **[Kaggle-Architect](https://github.com/Mrsaltyx/kaggle-architect)** — Automatisation Kaggle (CLI) par IA
-- **[Topic Modeling YouTube](https://github.com/Mrsaltyx/topic_modeling_youtube)** — NLP via BERT
-- **[CIFAR-10](https://github.com/Mrsaltyx/Cifar-10)** — Classification d'images
-- **[Disaster Tweets](https://github.com/Mrsaltyx/Disaster_Tweet)** — Traitement du langage naturel
-- **Compétitions Kaggle** — participations mensuelles (Titanic, Heart Disease, F1 Pit Stops…)
+Le workflow `.github/workflows/deploy.yml` construit et publie sur GitHub Pages à chaque push
+sur `main`. Le `base` path est détecté automatiquement (`PAGES_BASE`) :
 
-## Contact
+- dépôt renommé `mrsaltyx.github.io` → `https://mrsaltyx.github.io` (recommandé) ;
+- dépôt `.github.io` actuel → `https://mrsaltyx.github.io/.github.io/` ;
+- domaine personnalisé → renseigner `site` dans `astro.config.mjs` et `base: '/'`.
 
-- 💼 [LinkedIn](https://www.linkedin.com/in/thomas-thouvenin-755743292/)
-- 🐙 [GitHub — @mrsaltyx](https://github.com/Mrsaltyx)
+## Démos live
 
----
+Les études de cas prévoient un champ `demo` (frontmatter de chaque projet). Tant qu'il est vide,
+les cartes affichent « démo live · bientôt ». Une fois les démos déployées (Hugging Face Spaces /
+Streamlit Cloud), renseigner l'URL dans le fichier Markdown du projet suffit.
 
-Site statique en HTML/Tailwind, déployé via GitHub Pages. L'activité GitHub est chargée dynamiquement via l'API publique.
+## À compléter
+
+- [ ] Lien LinkedIn exact (hero + contact) — actuellement générique.
+- [ ] Adresse email de contact réelle.
+- [ ] Captures d'écran / GIF des projets dans les études de cas.
+- [ ] Renommage du dépôt en `mrsaltyx.github.io` (paramètres GitHub) pour une URL propre.
+- [ ] Optionnel : domaine personnalisé (~12 €/an).

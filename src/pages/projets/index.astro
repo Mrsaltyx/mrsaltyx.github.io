@@ -1,0 +1,44 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import ProjetCard from '../../components/ProjetCard.astro';
+
+const base = import.meta.env.BASE_URL;
+const projets = (await getCollection('projets')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+---
+
+<Base
+  title="Projets | Thomas Thouvenin"
+  description="Projets Data Science & IA de Thomas Thouvenin : agents LLM, scoring crédit MLOps, topic modeling — avec métriques, architecture et code source."
+>
+  <Header />
+  <section class="container" style="padding-top: 4rem;">
+    <span class="kicker reveal">// projets</span>
+    <h1 class="section-title reveal" style="font-size: 2.4rem;">Tous les projets</h1>
+    <p class="section-sub reveal">
+      Problème concret, résultats mesurés, code ouvert. Chaque étude de cas détaille
+      l'architecture, les choix techniques et les limites connues.
+    </p>
+    <div class="grid-3">
+      {
+        projets.map((p, i) => (
+          <ProjetCard
+            title={p.data.title}
+            pitch={p.data.pitch}
+            href={`${base}projets/${p.id}/`}
+            repo={p.data.repo}
+            demo={p.data.demo}
+            tags={p.data.tags}
+            metrics={p.data.metrics}
+            index={i}
+          />
+        ))
+      }
+    </div>
+  </section>
+  <Footer />
+</Base>

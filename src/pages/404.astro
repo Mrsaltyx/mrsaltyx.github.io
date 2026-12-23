@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Page introuvable | Thomas Thouvenin"
+  description="La page demandée n'existe pas."
+>
+  <section class="container" style="padding: 8rem 0; text-align: center;">
+    <p class="mono" style="color: var(--accent); font-size: 4rem; font-weight: 700;">404</p>
+    <h1 style="font-size: 1.5rem; font-weight: 700; margin: 1rem 0;">Page introuvable</h1>
+    <p style="color: var(--muted); margin-bottom: 2rem;">
+      La page demandée n'existe pas (ou plus).
+    </p>
+    <a href={`${import.meta.env.BASE_URL}`} class="btn btn-primary">Retour à l'accueil</a>
+  </section>
+</Base>

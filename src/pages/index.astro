@@ -1,0 +1,245 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ProjetCard from '../components/ProjetCard.astro';
+
+const base = import.meta.env.BASE_URL;
+
+const projets = (await getCollection('projets'))
+  .filter((p) => p.data.featured)
+  .sort((a, b) => a.data.order - b.data.order);
+
+const posts = (await getCollection('blog'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 2);
+
+const expertise = [
+  {
+    titre: 'Data & Analyse',
+    detail: 'SQL, Python (pandas, NumPy), pipelines ETL, modélisation de données.',
+  },
+  {
+    titre: 'Visualisation',
+    detail: 'Dashboards Power BI et Streamlit, rapports d\'aide à la décision.',
+  },
+  {
+    titre: 'IA & ML',
+    detail: 'scikit-learn, BERT, topic modeling, CNN, agents LLM et RAG.',
+  },
+  {
+    titre: 'Dev & Déploiement',
+    detail: 'FastAPI, Docker, CI/CD GitHub Actions, Streamlit, Git.',
+  },
+];
+
+const parcours = [
+  {
+    periode: '2024 — aujourd\'hui',
+    titre: 'Data Analyst en alternance · Amundi (Paris)',
+    detail:
+      'Au cœur de la donnée financière : nettoyage, analyse et visualisation de jeux de données critiques pour la prise de décision.',
+  },
+  {
+    periode: 'En parallèle',
+    titre: 'Formation Data Analyst · OpenClassrooms',
+    detail:
+      'Python, SQL, Power BI — projets professionnalisants validés, dont le scoring crédit MLOps mis en production.',
+  },
+  {
+    periode: 'Prochaine étape',
+    titre: 'Ingénieur IA',
+    detail:
+      'Modèles prédictifs, automatisation intelligente, intégration de flux IA (LLM, RAG, agents) en conditions réelles.',
+  },
+];
+---
+
+<Base
+  title="Thomas Thouvenin | Consultant Data Science & Ingénierie IA"
+  description="Portfolio de Thomas Thouvenin — Data Analyst chez Amundi (alternance). Projets ML/NLP en production : agents LLM, scoring crédit MLOps, topic modeling. Disponible pour de nouvelles opportunités."
+>
+  <Header />
+
+  <!-- Hero -->
+  <section class="container" style="padding-top: 6rem; padding-bottom: 4rem;">
+    <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: center;">
+      <div class="reveal">
+        <span class="badge"><span class="dot"></span> Disponible pour de nouvelles opportunités</span>
+        <h1 style="font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; margin: 1.25rem 0;">
+          Extraire la valeur des <span class="gradient-text">données</span>, la prouver en production.
+        </h1>
+        <p style="color: var(--muted); font-size: 1.08rem; max-width: 34rem; margin-bottom: 0.75rem;">
+          Consultant Data Science & Ingénierie IA. Je transforme des flux d'information
+          complexes en insights et en applications mesurables — du scoring crédit monitoré
+          aux agents LLM outillés.
+        </p>
+        <p style="color: var(--muted); font-size: 0.92rem; max-width: 34rem; margin-bottom: 2rem; font-style: italic;">
+          Data Analyst @ Amundi (apprenticeship) · ML, NLP & LLM agents · Open to opportunities
+        </p>
+        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+          <a href="#projets" class="btn btn-primary">Voir les projets</a>
+          <a href="https://github.com/Mrsaltyx" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn</a>
+        </div>
+      </div>
+
+      <div class="reveal" style="transition-delay: 150ms;">
+        <div class="terminal">
+          <div class="terminal-bar"><span></span><span></span><span></span></div>
+          <div class="terminal-body"><span class="prompt">$</span> <span class="cmd">whoami</span>
+<span class="out">thomas_thouvenin — data → ia</span>
+<span class="prompt">$</span> <span class="cmd">cat stack.txt</span>
+<span class="out">python · sql · fastapi · docker</span>
+<span class="out">scikit-learn · bert · agents-llm · rag</span>
+<span class="prompt">$</span> <span class="cmd">python train.py --cv</span>
+<span class="out">F1=0.84  ROC-AUC=0.90  ✓ reproductible</span>
+<span class="prompt">$</span> <span class="cmd">docker compose up -d</span>
+<span class="out">api → healthy   dashboard → :8501</span>
+<span class="prompt">$</span> <span class="cmd">echo $OBJECTIF</span>
+<span class="out">ingénieur ia — ouvert aux opportunités</span>
+<span class="prompt">$</span> <span class="cmd">▊</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projets phares -->
+  <section id="projets" class="container">
+    <span class="kicker reveal">// projets phares</span>
+    <h2 class="section-title reveal">Des projets qui tournent, avec des chiffres</h2>
+    <p class="section-sub reveal">
+      Chaque projet répond à un problème concret, est mesuré (métriques, latence, coût métier)
+      et se lance en une commande. Les démos live arrivent au fil du déploiement.
+    </p>
+    <div class="grid-3">
+      {
+        projets.map((p, i) => (
+          <ProjetCard
+            title={p.data.title}
+            pitch={p.data.pitch}
+            href={`${base}projets/${p.id}/`}
+            repo={p.data.repo}
+            demo={p.data.demo}
+            tags={p.data.tags}
+            metrics={p.data.metrics}
+            index={i}
+          />
+        ))
+      }
+    </div>
+    <p style="margin-top: 1.5rem;" class="reveal">
+      <a href={`${base}projets/`} style="color: var(--accent); font-size: 0.92rem;">
+        Tous les projets →
+      </a>
+    </p>
+  </section>
+
+  <!-- Expertise -->
+  <section id="expertise" class="container">
+    <span class="kicker reveal">// expertise</span>
+    <h2 class="section-title reveal">Quatre domaines, un objectif : la mise en production</h2>
+    <p class="section-sub reveal">
+      De l'ETL au déploiement, je couvre la chaîne complète : les modèles ne valent
+      que par la valeur qu'ils produisent une fois servis.
+    </p>
+    <div class="grid-4">
+      {
+        expertise.map((e, i) => (
+          <div class="card reveal" style={`transition-delay: ${i * 80}ms;`}>
+            <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem;" class="gradient-text">
+              {e.titre}
+            </h3>
+            <p style="color: var(--muted); font-size: 0.88rem;">{e.detail}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Parcours -->
+  <section id="parcours" class="container">
+    <span class="kicker reveal">// parcours</span>
+    <h2 class="section-title reveal">De la donnée financière à l'ingénierie IA</h2>
+    <div style="margin-top: 2rem; display: grid; gap: 1.25rem; max-width: 46rem;">
+      {
+        parcours.map((e, i) => (
+          <div class="card reveal" style={`transition-delay: ${i * 90}ms; display: flex; gap: 1.5rem; align-items: baseline;`}>
+            <span class="mono" style="color: var(--accent); font-size: 0.78rem; min-width: 9.5rem;">
+              {e.periode}
+            </span>
+            <div>
+              <h3 style="font-size: 1.02rem; font-weight: 700;">{e.titre}</h3>
+              <p style="color: var(--muted); font-size: 0.9rem; margin-top: 0.25rem;">{e.detail}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Preuves -->
+  <section class="container">
+    <span class="kicker reveal">// preuves</span>
+    <h2 class="section-title reveal">Compétition et reproductibilité</h2>
+    <div class="grid-2" style="margin-top: 2rem;">
+      <div class="card reveal">
+        <h3 style="font-weight: 700; margin-bottom: 0.5rem;" class="gradient-text">Kaggle</h3>
+        <p style="color: var(--muted); font-size: 0.92rem;">
+          Concours mensuels sous le pseudo <a href="https://www.kaggle.com/mrsaltyx" target="_blank" rel="noopener" style="color: var(--accent);">mrsaltyx</a> —
+          14 compétitions, niveau Contributor. <strong style="color: var(--text);">36e du classement final S6E8</strong>
+          (Smartphone Addiction, top ~1 %, ROC AUC 0,97104) et
+          <strong style="color: var(--text);">46e/3 575 en S6E9</strong>
+          (Electric Vehicle Purchases, top 1,29 %). Seeds fixes et scores suivis —
+          la compétition comme discipline d'ingénierie.
+        </p>
+      </div>
+      <div class="card reveal" style="transition-delay: 90ms;">
+        <h3 style="font-weight: 700; margin-bottom: 0.5rem;" class="gradient-text">Open source</h3>
+        <p style="color: var(--muted); font-size: 0.92rem;">
+          Dépôts documentés avec README bilingues, CI GitHub Actions, tests et
+          lancement en une commande — le standard « recruteur » appliqué à chaque projet.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog teaser -->
+  <section class="container">
+    <span class="kicker reveal">// blog</span>
+    <h2 class="section-title reveal">Notes d'ingénierie</h2>
+    <div class="grid-2" style="margin-top: 2rem; max-width: 56rem;">
+      {
+        posts.map((p, i) => (
+          <a href={`${base}blog/${p.id}/`} class="card reveal" style={`transition-delay: ${i * 90}ms; display: block;`}>
+            <span class="mono" style="color: var(--accent); font-size: 0.75rem;">
+              {p.data.pubDate.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}
+            </span>
+            <h3 style="font-size: 1.05rem; font-weight: 700; margin: 0.5rem 0;">{p.data.title}</h3>
+            <p style="color: var(--muted); font-size: 0.88rem;">{p.data.description}</p>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="container">
+    <div class="card reveal" style="text-align: center; padding: 3.5rem 2rem;">
+      <span class="kicker">// contact</span>
+      <h2 class="section-title" style="font-size: 2.2rem;">Travaillons ensemble</h2>
+      <p style="color: var(--muted); max-width: 36rem; margin: 0 auto 2rem;">
+        Ouvert aux discussions sur la data, l'IA et les nouvelles opportunités —
+        alternance, freelance ou poste d'ingénieur IA.
+      </p>
+      <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener" class="btn btn-primary">LinkedIn</a>
+        <a href="https://github.com/Mrsaltyx" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+        <a href="mailto:contact@thomasthouvenin.fr" class="btn btn-outline">Email</a>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</Base>
