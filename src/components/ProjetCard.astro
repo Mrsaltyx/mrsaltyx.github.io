@@ -11,56 +11,64 @@ interface Props {
 }
 
 const { title, pitch, href, repo, demo, tags, metrics, index = 0 } = Astro.props;
+const sparkPaths = [
+  'M2 39 C30 35 46 17 76 23 C106 29 126 10 158 18 C190 26 218 9 250 14 C266 17 274 12 278 8',
+  'M2 42 C28 24 64 13 118 10 C172 7 224 6 278 6',
+  'M2 36 C28 36 40 14 62 14 C84 14 96 38 124 34 C152 30 162 8 186 10 C210 12 222 34 248 26 C262 21 270 18 278 18',
+];
+const gradientId = `project-spark-${index}`;
 ---
 
-<article class="card reveal" style={`transition-delay: ${index * 90}ms; display: flex; flex-direction: column;`}>
-  <div style="display: flex; justify-content: space-between; align-items: start; gap: 1rem; margin-bottom: 0.75rem;">
-    <h3 style="font-size: 1.15rem; font-weight: 700;">
-      <a href={href} class="gradient-text">{title}</a>
-    </h3>
-    <span class="tag">phare</span>
+<article class="card project-card reveal" style={`transition-delay: ${index * 90}ms;`}>
+  <div class="project-head">
+    <span class="project-index">{String(index + 1).padStart(2, '0')} · Projet phare</span>
+    <span class="tag tag-accent">production</span>
   </div>
 
-  <p style="color: var(--muted); font-size: 0.92rem; flex: 1;">{pitch}</p>
+  <h3 class="project-title">
+    <a href={href} set:html={title}></a>
+  </h3>
+
+  <p class="project-pitch">{pitch}</p>
+
+  <div class="project-spark" aria-hidden="true">
+    <svg viewBox="0 0 280 48" fill="none" focusable="false">
+      <defs>
+        <linearGradient id={gradientId} x1="0" y1="0" x2="280" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#34d399" />
+          <stop offset="55%" stop-color="#2dd4bf" />
+          <stop offset="100%" stop-color="#7dd3fc" />
+        </linearGradient>
+      </defs>
+      <path d={sparkPaths[index % sparkPaths.length]} stroke={`url(#${gradientId})`} stroke-width="2" stroke-linecap="round" />
+      <circle cx="278" cy={index % 3 === 0 ? '8' : index % 3 === 1 ? '6' : '18'} r="3" fill="#7dd3fc" />
+    </svg>
+  </div>
 
   <div class="metrics">
     {
-      metrics.slice(0, 4).map((m) => (
+      metrics.slice(0, 4).map((metric) => (
         <div class="metric">
-          <div class="value">{m.value}</div>
-          <div class="label">{m.label}</div>
+          <div class="value">{metric.value}</div>
+          <div class="label">{metric.label}</div>
         </div>
       ))
     }
   </div>
 
-  <div style="display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.1rem;">
-    {tags.map((t) => <span class="tag">{t}</span>)}
+  <div class="tags">
+    {tags.map((tag) => <span class="tag">{tag}</span>)}
   </div>
 
-  <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
-    <a href={href} class="btn btn-outline" style="font-size: 0.82rem; padding: 0.5rem 1rem;">
-      Étude de cas →
-    </a>
+  <div class="project-actions">
+    <a href={href} class="btn btn-outline btn-small">Étude de cas →</a>
     {
       demo ? (
-        <a href={demo} target="_blank" rel="noopener" class="btn btn-primary" style="font-size: 0.82rem; padding: 0.5rem 1rem;">
-          Démo live
-        </a>
+        <a href={demo} target="_blank" rel="noopener" class="btn btn-primary btn-small">Démo live</a>
       ) : (
-        <span class="tag" style="align-self: center; color: var(--accent); border-color: rgba(34,211,238,0.3);">
-          démo live · bientôt
-        </span>
+        <span class="tag tag-accent">démo live · bientôt</span>
       )
     }
-    <a
-      href={repo}
-      target="_blank"
-      rel="noopener"
-      class="btn btn-outline"
-      style="font-size: 0.82rem; padding: 0.5rem 1rem; margin-left: auto;"
-    >
-      Code
-    </a>
+    <a href={repo} target="_blank" rel="noopener" class="btn btn-outline btn-small push-right">Code</a>
   </div>
 </article>

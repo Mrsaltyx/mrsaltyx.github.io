@@ -62,57 +62,64 @@ const parcours = [
 >
   <Header />
 
-  <!-- Hero -->
-  <section class="container" style="padding-top: 6rem; padding-bottom: 4rem;">
-    <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: center;">
+  <section class="container hero" aria-labelledby="hero-title">
+    <div class="hero-grid">
       <div class="reveal">
-        <span class="badge"><span class="dot"></span> Disponible pour de nouvelles opportunités</span>
-        <h1 style="font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; margin: 1.25rem 0;">
+        <span class="badge"><span class="dot" aria-hidden="true"></span>Disponible pour de nouvelles opportunités</span>
+        <h1 id="hero-title" class="hero-title">
           Extraire la valeur des <span class="gradient-text">données</span>, la prouver en production.
         </h1>
-        <p style="color: var(--muted); font-size: 1.08rem; max-width: 34rem; margin-bottom: 0.75rem;">
+        <p class="hero-lead">
           Consultant Data Science &amp; Ingénierie IA. Je transforme des flux d'information
           complexes en insights et en applications mesurables — du scoring crédit monitoré
           aux agents LLM outillés.
         </p>
-        <p style="color: var(--muted); font-size: 0.92rem; max-width: 34rem; margin-bottom: 2rem; font-style: italic;">
+        <p class="hero-en">
           Data Analyst @ Amundi (apprenticeship) · ML, NLP &amp; LLM agents · Open to opportunities
         </p>
-        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
-          <a href="#projets" class="btn btn-primary">Voir les projets</a>
+        <div class="hero-actions">
+          <a href="#projets" class="btn btn-primary">Voir les projets <span aria-hidden="true">↓</span></a>
           <a href="https://github.com/Mrsaltyx" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
           <a href="https://www.linkedin.com/" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn</a>
         </div>
       </div>
 
       <div class="reveal" style="transition-delay: 150ms;">
-        <div class="terminal">
-          <div class="terminal-bar"><span></span><span></span><span></span></div>
-          <div class="terminal-body"><span class="prompt">$</span> <span class="cmd">whoami</span>
-<span class="out">thomas_thouvenin — data → ia</span>
-<span class="prompt">$</span> <span class="cmd">cat stack.txt</span>
-<span class="out">python · sql · fastapi · docker</span>
-<span class="out">scikit-learn · bert · agents-llm · rag</span>
-<span class="prompt">$</span> <span class="cmd">python train.py --cv</span>
-<span class="out">F1=0.84  ROC-AUC=0.90  ✓ reproductible</span>
-<span class="prompt">$</span> <span class="cmd">docker compose up -d</span>
-<span class="out">api → healthy   dashboard → :8501</span>
-<span class="prompt">$</span> <span class="cmd">echo $OBJECTIF</span>
-<span class="out">ingénieur ia — ouvert aux opportunités</span>
-<span class="prompt">$</span> <span class="cmd">▊</span></div>
-        </div>
+        <aside class="terminal hero-terminal" aria-label="Session terminal Thomas Thouvenin">
+          <div class="terminal-bar">
+            <div class="terminal-controls" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="terminal-label">[env=PRODUCTION] · [mode=NO_HYPE]</span>
+          </div>
+          <div class="terminal-body">
+            <div class="term-line"><span class="prompt">$</span> <span class="cmd">whoami</span></div>
+            <div class="term-line out">thomas_thouvenin — data → ia</div>
+            <div class="term-line"><span class="prompt">$</span> <span class="cmd">cat stack.txt</span></div>
+            <div class="term-line out">python · sql · fastapi · docker</div>
+            <div class="term-line out">scikit-learn · bert · agents-llm · rag</div>
+            <div class="term-line"><span class="prompt">$</span> <span class="cmd">python train.py --cv</span></div>
+            <div class="term-line out success">F1=0.84  ROC-AUC=0.90  ✓ reproductible</div>
+            <div class="term-line"><span class="prompt">$</span> <span class="cmd">docker compose up -d</span></div>
+            <div class="term-line out">api → healthy   dashboard → :8501</div>
+            <div class="term-line"><span class="prompt">$</span> <span class="cmd">echo $OBJECTIF</span></div>
+            <div class="term-line out">ingénieur ia — ouvert aux opportunités</div>
+            <div class="term-line"><span class="prompt">$</span> <span class="cursor" aria-hidden="true"></span></div>
+          </div>
+        </aside>
       </div>
     </div>
   </section>
 
-  <!-- Projets phares -->
-  <section id="projets" class="container">
-    <span class="kicker reveal">// projets phares</span>
-    <h2 class="section-title reveal">Des projets qui tournent, avec des chiffres</h2>
-    <p class="section-sub reveal">
-      Chaque projet répond à un problème concret, est mesuré (métriques, latence, coût métier)
-      et se lance en une commande. Les démos live arrivent au fil du déploiement.
-    </p>
+  <div class="section-rule" aria-hidden="true"></div>
+
+  <section id="projets" class="container" aria-labelledby="projets-title">
+    <div class="section-head reveal">
+      <span class="kicker"><span class="section-number">01</span> — Projets phares</span>
+      <h2 id="projets-title" class="section-title">Des projets qui tournent, avec des chiffres</h2>
+      <p class="section-sub">
+        Chaque projet répond à un problème concret, est mesuré (métriques, latence, coût métier)
+        et se lance en une commande. Les démos live arrivent au fil du déploiement.
+      </p>
+    </div>
     <div class="grid-3">
       {
         projets.map((p, i) => (
@@ -129,49 +136,50 @@ const parcours = [
         ))
       }
     </div>
-    <p style="margin-top: 1.5rem;" class="reveal">
-      <a href={`${base}projets/`} style="color: var(--accent); font-size: 0.92rem;">
-        Tous les projets →
-      </a>
+    <p class="section-more reveal">
+      <a href={`${base}projets/`} class="text-link">Tous les projets <span aria-hidden="true">→</span></a>
     </p>
   </section>
 
-  <!-- Expertise -->
-  <section id="expertise" class="container">
-    <span class="kicker reveal">// expertise</span>
-    <h2 class="section-title reveal">Quatre domaines, un objectif : la mise en production</h2>
-    <p class="section-sub reveal">
-      De l'ETL au déploiement, je couvre la chaîne complète : les modèles ne valent
-      que par la valeur qu'ils produisent une fois servis.
-    </p>
+  <div class="section-rule" aria-hidden="true"></div>
+
+  <section id="expertise" class="container" aria-labelledby="expertise-title">
+    <div class="section-head reveal">
+      <span class="kicker"><span class="section-number">02</span> — Expertise</span>
+      <h2 id="expertise-title" class="section-title">Quatre domaines, un objectif : la mise en production</h2>
+      <p class="section-sub">
+        De l'ETL au déploiement, je couvre la chaîne complète : les modèles ne valent
+        que par la valeur qu'ils produisent une fois servis.
+      </p>
+    </div>
     <div class="grid-4">
       {
         expertise.map((e, i) => (
           <div class="card reveal" style={`transition-delay: ${i * 80}ms;`}>
-            <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem;" class="gradient-text">
-              {e.titre}
-            </h3>
-            <p style="color: var(--muted); font-size: 0.88rem;">{e.detail}</p>
+            <span class="card-index">{String(i + 1).padStart(2, '0')}.</span>
+            <h3 class="card-title gradient-text" set:html={e.titre}></h3>
+            <p class="card-copy">{e.detail}</p>
           </div>
         ))
       }
     </div>
   </section>
 
-  <!-- Parcours -->
-  <section id="parcours" class="container">
-    <span class="kicker reveal">// parcours</span>
-    <h2 class="section-title reveal">De la donnée financière à l'ingénierie IA</h2>
-    <div style="margin-top: 2rem; display: grid; gap: 1.25rem; max-width: 46rem;">
+  <div class="section-rule" aria-hidden="true"></div>
+
+  <section id="parcours" class="container" aria-labelledby="parcours-title">
+    <div class="section-head reveal">
+      <span class="kicker"><span class="section-number">03</span> — Parcours</span>
+      <h2 id="parcours-title" class="section-title">De la donnée financière à l'ingénierie IA</h2>
+    </div>
+    <div class="timeline">
       {
         parcours.map((e, i) => (
-          <div class="card reveal" style={`transition-delay: ${i * 90}ms; display: flex; gap: 1.5rem; align-items: baseline;`}>
-            <span class="mono" style="color: var(--accent); font-size: 0.78rem; min-width: 9.5rem;">
-              {e.periode}
-            </span>
+          <div class="card timeline-item reveal" style={`transition-delay: ${i * 90}ms;`}>
+            <span class="timeline-date">{e.periode}</span>
             <div>
-              <h3 style="font-size: 1.02rem; font-weight: 700;">{e.titre}</h3>
-              <p style="color: var(--muted); font-size: 0.9rem; margin-top: 0.25rem;">{e.detail}</p>
+              <h3 class="card-title">{e.titre}</h3>
+              <p class="card-copy">{e.detail}</p>
             </div>
           </div>
         ))
@@ -179,25 +187,30 @@ const parcours = [
     </div>
   </section>
 
-  <!-- Preuves -->
-  <section class="container">
-    <span class="kicker reveal">// preuves</span>
-    <h2 class="section-title reveal">Compétition et reproductibilité</h2>
-    <div class="grid-2" style="margin-top: 2rem;">
-      <div class="card reveal">
-        <h3 style="font-weight: 700; margin-bottom: 0.5rem;" class="gradient-text">Kaggle</h3>
-        <p style="color: var(--muted); font-size: 0.92rem;">
-          Concours mensuels sous le pseudo <a href="https://www.kaggle.com/mrsaltyx" target="_blank" rel="noopener" style="color: var(--accent);">mrsaltyx</a> —
-          14 compétitions, niveau Contributor. <strong style="color: var(--text);">36e du classement final S6E8</strong>
-          (Smartphone Addiction, top ~1 %, ROC AUC 0,97104) et
-          <strong style="color: var(--text);">46e/3 575 en S6E9</strong>
+  <div class="section-rule" aria-hidden="true"></div>
+
+  <section id="preuves" class="container" aria-labelledby="preuves-title">
+    <div class="section-head reveal">
+      <span class="kicker"><span class="section-number">04</span> — Preuves</span>
+      <h2 id="preuves-title" class="section-title">Compétition et reproductibilité</h2>
+    </div>
+    <div class="grid-2">
+      <div class="card proof-card reveal">
+        <span class="card-index">KAGGLE · MESURE</span>
+        <h3 class="card-title gradient-text">Kaggle</h3>
+        <p class="card-copy">
+          Concours mensuels sous le pseudo <a href="https://www.kaggle.com/mrsaltyx" target="_blank" rel="noopener">mrsaltyx</a> —
+          14 compétitions, niveau Contributor. <strong>36e du classement final S6E8</strong>{' '}
+          (Smartphone Addiction, top ~1 %, ROC AUC 0,97104) et{' '}
+          <strong>46e/3 575 en S6E9</strong>{' '}
           (Electric Vehicle Purchases, top 1,29 %). Seeds fixes et scores suivis —
           la compétition comme discipline d'ingénierie.
         </p>
       </div>
-      <div class="card reveal" style="transition-delay: 90ms;">
-        <h3 style="font-weight: 700; margin-bottom: 0.5rem;" class="gradient-text">Open source</h3>
-        <p style="color: var(--muted); font-size: 0.92rem;">
+      <div class="card proof-card reveal" style="transition-delay: 90ms;">
+        <span class="card-index">OPEN SOURCE · CI/CD</span>
+        <h3 class="card-title gradient-text">Open source</h3>
+        <p class="card-copy">
           Dépôts documentés avec README bilingues, CI GitHub Actions, tests et
           lancement en une commande — le standard « recruteur » appliqué à chaque projet.
         </p>
@@ -205,38 +218,42 @@ const parcours = [
     </div>
   </section>
 
-  <!-- Blog teaser -->
-  <section class="container">
-    <span class="kicker reveal">// blog</span>
-    <h2 class="section-title reveal">Notes d'ingénierie</h2>
-    <div class="grid-2" style="margin-top: 2rem; max-width: 56rem;">
+  <div class="section-rule" aria-hidden="true"></div>
+
+  <section id="blog" class="container" aria-labelledby="blog-title">
+    <div class="section-head reveal">
+      <span class="kicker"><span class="section-number">05</span> — Blog</span>
+      <h2 id="blog-title" class="section-title">Notes d'ingénierie</h2>
+    </div>
+    <div class="grid-2">
       {
         posts.map((p, i) => (
-          <a href={`${base}blog/${p.id}/`} class="card reveal" style={`transition-delay: ${i * 90}ms; display: block;`}>
-            <span class="mono" style="color: var(--accent); font-size: 0.75rem;">
+          <a href={`${base}blog/${p.id}/`} class="card post-card reveal" style={`transition-delay: ${i * 90}ms;`}>
+            <span class="post-date">
               {p.data.pubDate.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}
             </span>
-            <h3 style="font-size: 1.05rem; font-weight: 700; margin: 0.5rem 0;">{p.data.title}</h3>
-            <p style="color: var(--muted); font-size: 0.88rem;">{p.data.description}</p>
+            <h3 class="card-title">{p.data.title}</h3>
+            <p class="card-copy">{p.data.description}</p>
           </a>
         ))
       }
     </div>
   </section>
 
-  <!-- Contact -->
-  <section id="contact" class="container">
-    <div class="card reveal" style="text-align: center; padding: 3rem 1.5rem; max-width: 50rem; margin: 0 auto;">
-      <span class="kicker">// contact</span>
-      <h2 class="section-title" style="font-size: 2rem; margin-bottom: 1rem;">Travaillons ensemble</h2>
-      <p style="color: var(--muted); max-width: 34rem; margin: 0 auto 2rem;">
+  <div class="section-rule" aria-hidden="true"></div>
+
+  <section id="contact" class="container" aria-labelledby="contact-title">
+    <div class="card contact-card reveal">
+      <span class="kicker"><span class="section-number">06</span> — Contact</span>
+      <h2 id="contact-title" class="section-title">Travaillons <span class="gradient-text">ensemble</span></h2>
+      <p class="contact-copy">
         Ouvert aux discussions sur la data, l'IA et les nouvelles opportunités —
         alternance, freelance ou poste d'ingénieur IA. Le plus simple pour me
         joindre : LinkedIn.
       </p>
-      <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
-        <a href="https://www.linkedin.com/" target="_blank" rel="noopener" class="btn btn-primary">LinkedIn</a>
-        <a href="https://github.com/Mrsaltyx" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+      <div class="contact-actions">
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener" class="btn btn-primary">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/Mrsaltyx" target="_blank" rel="noopener" class="btn btn-outline">GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>
