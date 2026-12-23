@@ -9,9 +9,13 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "validate": "html-validate \"dist/**/*.html\"",
     "astro": "astro"
   },
   "dependencies": {
     "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "html-validate": "^11.30.0"
   }
 }

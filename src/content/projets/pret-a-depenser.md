@@ -1,5 +1,5 @@
 ---
-title: Prêt à dépenser — Scoring crédit & MLOps
+title: Prêt à dépenser — Scoring crédit &amp; MLOps
 pitch: >-
   Mise en production d'un modèle LightGBM de scoring crédit : API conteneurisée,
   tests, pipeline CI/CD, analyse de data drift et inférence optimisée ONNX.
