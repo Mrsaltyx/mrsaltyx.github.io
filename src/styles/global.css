@@ -703,8 +703,7 @@ section {
   font-size: 0.7rem;
 }
 
-.proof-card .card-copy,
-.post-card .card-copy {
+.proof-card .card-copy {
   font-size: 0.9rem;
 }
 
@@ -716,20 +715,6 @@ section {
 
 .proof-card strong {
   color: var(--text);
-}
-
-.post-card {
-  display: block;
-}
-
-.post-date {
-  color: var(--accent);
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-}
-
-.post-card .card-title {
-  margin-top: 0.65rem;
 }
 
 .contact-card {

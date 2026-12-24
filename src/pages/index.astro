@@ -11,10 +11,6 @@ const projets = (await getCollection('projets'))
   .filter((p) => p.data.featured)
   .sort((a, b) => a.data.order - b.data.order);
 
-const posts = (await getCollection('blog'))
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-  .slice(0, 2);
-
 const expertise = [
   {
     titre: 'Data &amp; Analyse',
@@ -36,19 +32,25 @@ const expertise = [
 
 const parcours = [
   {
-    periode: '2024 — aujourd\'hui',
-    titre: 'Data Analyst en alternance · Amundi (Paris)',
+    periode: 'Aujourd\'hui',
+    titre: 'Consultant Data Science & Ingénierie IA',
     detail:
-      'Au cœur de la donnée financière : nettoyage, analyse et visualisation de jeux de données critiques pour la prise de décision.',
+      'Disponible pour de nouvelles missions — data, IA et mise en production de modèles.',
   },
   {
-    periode: 'En parallèle',
+    periode: '2024 — août 2026',
+    titre: 'Ancien Data Analyst en alternance · Amundi (Paris)',
+    detail:
+      'Alternance terminée : nettoyage, analyse et visualisation de jeux de données critiques pour la prise de décision, au cœur de la donnée financière.',
+  },
+  {
+    periode: 'Diplômé',
     titre: 'Formation Data Analyst · OpenClassrooms',
     detail:
       'Python, SQL, Power BI — projets professionnalisants validés, dont le scoring crédit MLOps mis en production.',
   },
   {
-    periode: 'Prochaine étape',
+    periode: 'Poste visé',
     titre: 'Ingénieur IA · finance',
     detail:
       "Modèles prédictifs et automatisation appliqués à la donnée financière — dans la continuité de l'asset management, là où la fiabilité prime.",
@@ -109,7 +111,7 @@ const autres = [
 
 <Base
   title="Thomas Thouvenin | Consultant Data Science &amp; Ingénierie IA"
-  description="Portfolio de Thomas Thouvenin — Data Analyst chez Amundi (alternance). Projets ML/NLP en production : agents LLM, scoring crédit MLOps, topic modeling. Disponible pour de nouvelles opportunités."
+  description="Portfolio de Thomas Thouvenin — Consultant Data Science & Ingénierie IA, ex-Data Analyst en alternance chez Amundi (2024 — août 2026). Projets ML/NLP en production : agents LLM, scoring crédit MLOps, topic modeling. Disponible pour de nouvelles opportunités."
 >
   <Header />
 
@@ -126,7 +128,7 @@ const autres = [
           aux agents LLM outillés.
         </p>
         <p class="hero-en">
-          Data Analyst @ Amundi (apprenticeship) · Data &amp; IA appliquées à la finance · Open to opportunities
+          Data &amp; IA appliquées à la finance · Alternance Amundi terminée (août 2026) · Open to opportunities
         </p>
         <div class="hero-actions">
           <a href="#projets" class="btn btn-primary">Voir les projets <span aria-hidden="true">↓</span></a>
@@ -297,35 +299,13 @@ const autres = [
 
   <div class="section-rule" aria-hidden="true"></div>
 
-  <section id="blog" class="container" aria-labelledby="blog-title">
-    <div class="section-head reveal">
-      <span class="kicker"><span class="section-number">05</span> — Blog</span>
-      <h2 id="blog-title" class="section-title">Notes d'ingénierie</h2>
-    </div>
-    <div class="grid-2">
-      {
-        posts.map((p, i) => (
-          <a href={`${base}blog/${p.id}/`} class="card post-card reveal" style={`transition-delay: ${i * 90}ms;`}>
-            <span class="post-date">
-              {p.data.pubDate.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}
-            </span>
-            <h3 class="card-title">{p.data.title}</h3>
-            <p class="card-copy">{p.data.description}</p>
-          </a>
-        ))
-      }
-    </div>
-  </section>
-
-  <div class="section-rule" aria-hidden="true"></div>
-
   <section id="contact" class="container" aria-labelledby="contact-title">
     <div class="card contact-card reveal">
-      <span class="kicker"><span class="section-number">06</span> — Contact</span>
+      <span class="kicker"><span class="section-number">05</span> — Contact</span>
       <h2 id="contact-title" class="section-title">Travaillons <span class="gradient-text">ensemble</span></h2>
       <p class="contact-copy">
         Ouvert aux discussions sur la data, l'IA et les nouvelles opportunités —
-        alternance, freelance ou poste d'ingénieur IA. Le plus simple pour me
+        freelance ou poste d'ingénieur IA. Le plus simple pour me
         joindre : LinkedIn.
       </p>
       <div class="contact-actions">

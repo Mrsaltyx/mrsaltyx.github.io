@@ -8,9 +8,8 @@ Site généré avec [Astro](https://astro.build), hébergé gratuitement sur Git
 
 - **Accueil** — positionnement, 3 projets phares avec métriques, expertise, parcours, contact.
 - **Projets** — études de cas complètes (problème, solution, architecture, résultats mesurés).
-- **Blog** — notes d'ingénierie (Markdown, content collections avec schémas validés).
 
-Les contenus vivent dans `src/content/projets/` et `src/content/blog/` : ajouter un fichier `.md`
+Les contenus vivent dans `src/content/projets/` : ajouter un fichier `.md`
 au bon format suffit à publier une page.
 
 ## Développement
